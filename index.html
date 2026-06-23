@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julian's Info — Babysitter Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Lexend:wght@100..900&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fffaf3;
+      --card: #ffffff;
+      --ink: #3a2a1e;
+      --muted: #8a7a6c;
+      --accent: #FF6A1C;        /* primary orange */
+      --accent-2: #FFAE56;      /* light orange */
+      --accent-yellow: #FFDA62; /* yellow */
+      --accent-pink: #F5788B;   /* pink */
+      --accent-soft: #FFEFD8;   /* cream tint */
+      --line: #f3e6d6;
+      --warn-bg: #fde4e8;       /* pink tint */
+      --warn-ink: #c23a52;      /* deep pink */
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    h1, h2, h3,
+    nav.toc h2,
+    .live-item .label,
+    .live-item .value {
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 700;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+    header.hero {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 45%, var(--accent-yellow) 100%);
+      padding: 44px 20px 36px;
+      text-align: center;
+    }
+    header.hero h1 {
+      margin: 0 0 6px;
+      font-size: 2rem;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+    header.hero p {
+      margin: 0;
+      color: rgba(255,255,255,0.92);
+      font-size: 1rem;
+    }
+    nav.toc {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin: 28px 0;
+    }
+    nav.toc h2 {
+      margin: 0 0 10px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    nav.toc ul { margin: 0; padding: 0; list-style: none; columns: 2; }
+    nav.toc li { margin: 4px 0; break-inside: avoid; }
+    nav.toc a { color: var(--accent); text-decoration: none; }
+    nav.toc a:hover { text-decoration: underline; }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin: 18px 0;
+      scroll-margin-top: 16px;
+    }
+    section.card h2 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    section.card h2 .ico { font-size: 1.3rem; }
+    h3 {
+      margin: 18px 0 6px;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+    ul.info { margin: 0; padding-left: 22px; }
+    ul.info li { margin: 8px 0; }
+    .callout {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-weight: 600;
+    }
+    .callout::before { content: "⚠️ "; }
+    .tip {
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 16px 0;
+    }
+    section.live {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .live-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 4px;
+    }
+    .live-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      text-align: center;
+    }
+    .live-item .label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .live-item .value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .live-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 14px;
+      text-align: center;
+    }
+    .live-meta.err { color: var(--warn-ink); }
+    section.notes {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+    section.notes h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 1.05rem;
+    }
+    section.notes p { white-space: pre-wrap; }
+    @media (max-width: 540px) {
+      .live-grid { grid-template-columns: 1fr; }
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 40px;
+    }
+    @media (max-width: 540px) {
+      nav.toc ul { columns: 1; }
+      header.hero h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>Julian's Info</h1>
+    <p>Everything you need to know while watching Julian. Thank you!</p>
+  </header>
+
+  <div class="wrap">
+  
+    <section class="card live" id="live">
+      <h2>Latest Update</h2>
+      <div class="live-grid">
+        <div class="live-item">
+          <div class="label">Last Nap</div>
+          <div class="value" id="lastNap">…</div>
+        </div>
+        <div class="live-item">
+          <div class="label">Last Feeding</div>
+          <div class="value" id="lastFeeding">…</div>
+        </div>
+      </div>
+      <div class="live-meta" id="liveMeta">Loading from the sheet…</div>
+    </section>
+
+    <section class="card notes" id="notes" style="display:none">
+      <h3 id="noteName" style="display:none"></h3>
+      <p id="noteBody" style="margin:0;"></p>
+    </section>
+
+
+        <nav class="toc">
+      <h2>Quick Links</h2>
+      <ul>
+        <li><a href="#live">Latest Update</a></li>
+        <li id="tocNotes" style="display:none"><a href="#notes">Today's Notes</a></li>
+        <li><a href="#routine">Daily Routine</a></li>
+        <li><a href="#naps">Naps</a></li>
+        <li><a href="#feeding">Feeding</a></li>
+        <li><a href="#diapers">Diapers</a></li>
+        <li><a href="#play">Play</a></li>
+        <li><a href="#fussy">If He's Fussy</a></li>
+        <li><a href="#misc">Misc</a></li>
+      </ul>
+    </nav>
+
+
+    <section class="card" id="routine">
+      <h2><span class="ico">🕝</span>Daily Routine</h2>
+      <ul class="info">
+        <li>No strict schedule. The typical rhythm is <strong>sleep → eat → play</strong>.</li>
+        <li>Stays awake about <strong>2 hours</strong> before he needs his nap.</li>
+        <li>Eats about every <strong>3 hours</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="naps">
+      <h2><span class="ico">😴</span> Naps</h2>
+      <ul class="info">
+        <li>Naps are variable — sometimes 30 min, sometimes 1.5 hrs. We <strong>cap naps at 2 hours</strong>.</li>
+        <li>He has an easier time napping if you're holding him. He'll fuss for a couple minutes — that's the sign he's about to fall asleep.</li>
+        <li>He naps with his <strong>paci</strong>.</li>
+      </ul>
+      <div class="tip">💡 If he's having trouble settling, <strong>shushing</strong> helps a lot.</div>
+    </section>
+
+    <section class="card" id="feeding">
+      <h2><span class="ico">🍼</span> Feeding</h2>
+      <ul class="info">
+        <li>There's a <strong>bottle ready in the fridge</strong> just in case, but he's usually topped off before we leave.</li>
+        <li>He tends to eat too fast from the bottle. Holding the bottle more <strong>horizontal</strong> helps slow him down.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="diapers">
+      <h2><span class="ico">🧷</span> Diaper Changes</h2>
+      <ul class="info">
+        <li>Change either <strong>before or after feeding</strong>, even if it's not super wet.</li>
+        <li>Let us know if he poops! 💩</li>
+      </ul>
+    </section>
+
+    <section class="card" id="play">
+      <h2><span class="ico">🧸</span> Play</h2>
+      <ul class="info">
+        <li>Any of the toys in the <strong>green basket</strong> are good.</li>
+        <li>He likes his <strong>activity center</strong>, but max ~15 minutes before he's over it 😄</li>
+        <li>He also likes his <strong>play mat</strong>.</li>
+        <li>He <strong>LOVES</strong> being talked to and sung to.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="fussy">
+      <h2><span class="ico">😣</span> If He's Fussy</h2>
+      <p style="color:var(--muted);margin-top:0;">…and it's not time for a nap or feeding, try these in order:</p>
+      <ul class="info">
+        <li>Try his <strong>paci</strong>.</li>
+        <li>Sometimes he just wants to be <strong>held</strong>.</li>
+        <li>Sometimes held <strong>and walked around</strong> 😅</li>
+        <li>Taking him <strong>outside</strong> is usually a good reset. Stroller is in the entryway of the building if you want to use it.</li>
+      </ul>
+      <div class="callout">If he's crying inconsolably for longer than <strong>15 minutes</strong>, please call us.</div>
+    </section>
+
+    <section class="card" id="misc">
+      <h2><span class="ico">📝</span> Misc</h2>
+      <ul class="info">
+        <li>Help yourself to whatever's in the kitchen.</li>
+        <li>We'd love a <strong>text with a picture or two</strong> of him while we're out 😊</li>
+        <li>Don't hesitate to call us if you're not sure about something — it's never a bother.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Made with ❤️ for whoever's watching Julian.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Pulls live data from the public Google Sheet via gviz JSONP (script tag),
+    // which sidesteps CORS. The sheet must stay public ("anyone with link").
+    //
+    // Reads, from the one tab:
+    //   • times  — key/value rows: "Last Nap" | time, "Last Feeding" | time (cols A/B)
+    //   • note   — key/value rows in A5:B6 (e.g. "Note Name" | title, label | text)
+    // The note is fetched as the isolated range A5:B6. gviz infers a column's type
+    // from the cells it returns, so by excluding the time rows that range comes back
+    // as text — typing note text into column B directly would otherwise get nulled,
+    // because B2/B3 make gviz treat the whole column as dates.
+    (function () {
+      var SHEET_ID = "1XIf3GD8lP4zIkt_r4ki0LsVp0V-ahQ2GJaoZsYLTZvE";
+      var meta = document.getElementById("liveMeta");
+
+      function setVal(id, text) {
+        document.getElementById(id).textContent = text || "—";
+      }
+
+      function fail(msg) {
+        meta.textContent = msg;
+        meta.classList.add("err");
+        setVal("lastNap", "—");
+        setVal("lastFeeding", "—");
+      }
+
+      // cell -> display string, preferring the sheet's own formatting (e.g. "1:00 PM").
+      function cellText(cell) {
+        if (!cell) return "";
+        return (cell.f != null ? cell.f : cell.v) || "";
+      }
+
+      // Inject a gviz JSONP request; `handler` is called with the parsed response.
+      function gviz(params, handlerName, onError) {
+        var s = document.createElement("script");
+        s.src = "https://docs.google.com/spreadsheets/d/" + SHEET_ID +
+          "/gviz/tq?tqx=out:json;responseHandler:" + handlerName +
+          (params ? "&" + params : "");
+        s.onerror = onError || function () {};
+        document.head.appendChild(s);
+      }
+
+      // --- Times (default tab): rows of [label, value] -----------------------
+      window.handleTimes = function (resp) {
+        try {
+          var map = {};
+          resp.table.rows.forEach(function (r) {
+            var key = (r.c[0] && r.c[0].v ? r.c[0].v : "").toString().toLowerCase();
+            map[key] = cellText(r.c[1]);
+          });
+          setVal("lastNap", map["last nap"]);
+          setVal("lastFeeding", map["last feeding"]);
+          meta.textContent = "Pulled live · refresh page to re-check";
+          meta.classList.remove("err");
+        } catch (e) {
+          fail("Couldn't read the sheet data.");
+        }
+      };
+
+      // --- Note (range A5:B6): col A = label, col B = value ------------------
+      window.handleNotes = function (resp) {
+        try {
+          if (resp.status !== "ok") return;
+          var rows = resp.table.rows || [];
+          // The row whose label mentions "name" is the title; the other is the body.
+          var noteName = "", noteBody = "";
+          rows.forEach(function (r) {
+            var label = cellText(r.c[0]).toString().trim().toLowerCase();
+            var value = cellText(r.c[1]).toString().trim();
+            if (!value) return;
+            if (label.indexOf("name") !== -1) noteName = value;
+            else noteBody = value;
+          });
+          if (!noteBody) return;
+          document.getElementById("noteBody").textContent = noteBody;
+          if (noteName) {
+            var nameEl = document.getElementById("noteName");
+            nameEl.textContent = noteName;
+            nameEl.style.display = "";
+          }
+          document.getElementById("notes").style.display = "";
+          document.getElementById("tocNotes").style.display = "";
+        } catch (e) {
+          /* note is optional — fail silently */
+        }
+      };
+
+      gviz("", "handleTimes", function () {
+        fail("Couldn't reach the sheet. Check your connection.");
+      });
+      gviz("range=A5:B6&headers=0", "handleNotes");
+
+      // Safety net if the times callback never fires.
+      setTimeout(function () {
+        if (document.getElementById("lastNap").textContent === "…") {
+          fail("Sheet didn't respond. Check that it's still public.");
+        }
+      }, 8000);
+    })();
+  </script>
+</body>
+</html>
